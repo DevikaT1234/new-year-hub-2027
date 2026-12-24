@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17112f">
+  <meta name="description" content="Celebrate the end of 2026 and welcome 2027 with The New Year Hub.">
+  <title>The New Year Hub | 2027</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #100d22;
+      --panel: rgba(255,255,255,.075);
+      --panel2: rgba(255,255,255,.11);
+      --text: #fffaf2;
+      --muted: #c2bad5;
+      --pink: #ff6b9a;
+      --yellow: #ffd166;
+      --blue: #69d5ff;
+      --green: #8ce7b0;
+      --purple: #b69cff;
+      --line: rgba(255,255,255,.13);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(182,156,255,.2), transparent 35%),
+        radial-gradient(ellipse at 95% 20%, rgba(255,107,154,.14), transparent 30%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue); }
+    .wrap { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16,13,34,.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      font: 800 1.2rem Outfit, sans-serif;
+      letter-spacing: -.04em; color: white; text-decoration: none;
+    }
+    .brand span { color: var(--yellow); }
+    .navlinks { display: flex; gap: 18px; flex-wrap: wrap; }
+    .navlinks a {
+      color: var(--muted); text-decoration: none; font-size: .88rem;
+    }
+    .navlinks a:hover { color: white; }
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 74px 0 58px; text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border: 1px solid var(--line);
+      background: var(--panel); border-radius: 999px;
+      color: var(--yellow); font-size: .82rem; font-weight: 700;
+    }
+    h1, h2, h3 { font-family: Outfit, sans-serif; line-height: 1.12; }
+    h1 {
+      max-width: 850px; margin: 22px auto 14px;
+      font-size: clamp(2.8rem, 8vw, 6.1rem);
+      letter-spacing: -.065em;
+    }
+    .gradient {
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--blue));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 25px; }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, minmax(65px, 105px));
+      justify-content: center; gap: 12px; margin: 30px auto 20px;
+    }
+    .timebox {
+      padding: 15px 8px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 18px;
+    }
+    .timebox strong {
+      display: block; font: 800 clamp(1.8rem, 5vw, 2.8rem) Outfit;
+      color: var(--yellow); font-variant-numeric: tabular-nums;
+    }
+    .timebox span { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    .small-note { color: var(--muted); font-size: .8rem; }
+    .button {
+      border: 0; border-radius: 999px; padding: 11px 17px;
+      color: #21152e; background: var(--yellow); font-weight: 800;
+      transition: transform .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .button.secondary { background: var(--panel2); color: white; border: 1px solid var(--line); }
+    .button.pink { background: var(--pink); color: #24101d; }
+    .section { padding: 34px 0; scroll-margin-top: 85px; }
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 20px; margin-bottom: 20px;
+    }
+    .section-head h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 6px 0 0; font-size: .92rem; }
+    .grid { display: grid; gap: 16px; }
+    .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 21px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.12);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .muted { color: var(--muted); }
+    .profile-row { display: flex; gap: 18px; align-items: center; }
+    .avatar {
+      width: 76px; height: 76px; display: grid; place-items: center;
+      border-radius: 24px; background: linear-gradient(135deg, #ff8eb5, #a78bfa);
+      font-size: 2.5rem; flex-shrink: 0;
+    }
+    .field { display: grid; gap: 6px; margin-top: 13px; }
+    .field label { color: var(--muted); font-size: .83rem; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; color: white;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: #211a3b; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--blue); }
+    .avatar-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .emoji {
+      border: 1px solid var(--line); background: var(--panel2);
+      color: white; border-radius: 12px; padding: 7px 10px; font-size: 1.35rem;
+    }
+    .emoji.active { border-color: var(--yellow); background: rgba(255,209,102,.2); }
+    .item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .item:last-child { border-bottom: 0; }
+    .item-title { font-weight: 700; }
+    .item-actions { display: flex; gap: 7px; flex-shrink: 0; }
+    .icon-btn {
+      border: 1px solid var(--line); background: var(--panel2);
+      color: white; border-radius: 10px; padding: 7px 10px;
+    }
+    .icon-btn.selected { color: var(--pink); border-color: var(--pink); }
+    .pill {
+      display: inline-block; border-radius: 999px; padding: 4px 9px;
+      font-size: .72rem; font-weight: 800; background: rgba(105,213,255,.13);
+      color: var(--blue);
+    }
+    .news-card { min-height: 190px; display: flex; flex-direction: column; }
+    .news-card .pill { align-self: flex-start; margin-bottom: 10px; }
+    .news-card p { color: var(--muted); font-size: .9rem; }
+    .news-card a { margin-top: auto; font-weight: 700; text-decoration: none; }
+    .quiz-options { display: grid; gap: 9px; margin: 14px 0; }
+    .quiz-option {
+      text-align: left; border: 1px solid var(--line);
+      background: var(--panel2); color: white; padding: 11px 13px;
+      border-radius: 12px;
+    }
+    .quiz-option:hover { border-color: var(--blue); }
+    .quiz-option.correct { border-color: var(--green); background: rgba(140,231,176,.14); }
+    .quiz-option.wrong { border-color: var(--pink); background: rgba(255,107,154,.14); }
+    .achievement {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+    }
+    .achievement:last-child { border: 0; }
+    .achievement input { width: 18px; height: 18px; accent-color: var(--green); }
+    .achievement.done span { text-decoration: line-through; color: var(--muted); }
+    .resolution {
+      font: 700 clamp(1.3rem, 3vw, 2rem) Outfit;
+      line-height: 1.3; margin: 18px 0;
+    }
+    .banner {
+      text-align: center; padding: 38px 20px;
+      background: linear-gradient(120deg, rgba(255,107,154,.18), rgba(105,213,255,.14), rgba(255,209,102,.13));
+      border: 1px solid var(--line); border-radius: 26px;
+    }
+    .banner h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 10px; }
+    footer { padding: 38px 0 50px; text-align: center; color: var(--muted); font-size: .85rem; }
+    #fireworks {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 50; display: none;
+    }
+    #newYearOverlay {
+      position: fixed; inset: 0; z-index: 60; display: none;
+      place-items: center; text-align: center; padding: 24px;
+      background: rgba(16,13,34,.88); backdrop-filter: blur(8px);
+    }
+    #newYearOverlay.show { display: grid; }
+    #newYearOverlay h2 {
+      font-size: clamp(3rem, 11vw, 7rem); margin: 0;
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--blue));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    #newYearOverlay p { color: var(--muted); font-size: 1.1rem; }
+    .hidden { display: none !important; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; padding: 14px 0; flex-direction: column; gap: 8px; }
+      .navlinks { gap: 12px; }
+      .navlinks a { font-size: .78rem; }
+      .hero { padding-top: 52px; }
+      .three { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 540px) {
+      .two, .three { grid-template-columns: 1fr; }
+      .countdown { gap: 7px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .timebox { padding: 12px 4px; }
+      .profile-row { align-items: flex-start; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+  <div id="newYearOverlay" role="dialog" aria-modal="true">
+    <div>
+      <div style="font-size:3rem">🎆 🥂 🎉</div>
+      <h2>HAPPY NEW YEAR 2027!</h2>
+      <p>A new year. A fresh start. Make it unforgettable.</p>
+      <button class="button" id="closeCelebration">Let's go!</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#">THE NEW YEAR <span>HUB ✦</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#profile">Profile</a>
+        <a href="#collection">Collection</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#memories">2026 memories</a>
+        <a href="#news">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">✨ THE COUNTDOWN TO A NEW CHAPTER</div>
+        <h1>Goodbye 2026.<br><span class="gradient">Hello, 2027!</span></h1>
+        <p>Celebrate the moments, remember the wins and get ready for everything the new year has in store.</p>
+        <div class="countdown" aria-label="Countdown to New Year">
+          <div class="timebox"><strong id="days">--</strong><span>Days</span></div>
+          <div class="timebox"><strong id="hours">--</strong><span>Hours</span></div>
+          <div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+        <div id="countdownMessage" class="small-note">Counting down to midnight in the UK · Friday 1 January 2027</div>
+		<div id="ukClock" class="small-note" style="margin-top:8px">UK time: --:--:--</div>
+        <p style="margin-top:22px">
+          <a class="button" href="#memories" style="text-decoration:none">Explore your year ↓</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="profile">
+      <div class="section-head">
+        <div><h2>👋 Your profile</h2><p>Make this space yours. Your details stay in this browser.</p></div>
+        <span class="pill">PERSONAL SPACE</span>
+      </div>
+      <div class="card">
+        <div class="profile-row">
+          <div class="avatar" id="profileAvatar">🎉</div>
+          <div><h3 id="profileHeading">Your 2027 profile</h3><div class="muted" id="profileTagline">Ready for a fresh start?</div></div>
+        </div>
+        <div class="grid two">
+          <div class="field"><label for="displayName">Display name</label><input id="displayName" maxlength="30" placeholder="What should we call you?"></div>
+          <div class="field"><label for="tagline">Your 2027 motto</label><input id="tagline" maxlength="70" placeholder="Make this year count!"></div>
+        </div>
+        <div class="field"><label>Choose your avatar</label>
+          <div class="avatar-picker" id="avatarPicker">
+            <button class="emoji active" data-avatar="🎉">🎉</button>
+            <button class="emoji" data-avatar="🚀">🚀</button>
+            <button class="emoji" data-avatar="⭐">⭐</button>
+            <button class="emoji" data-avatar="⚽">⚽</button>
+            <button class="emoji" data-avatar="🌍">🌍</button>
+            <button class="emoji" data-avatar="🦋">🦋</button>
+            <button class="emoji" data-avatar="🎧">🎧</button>
+            <button class="emoji" data-avatar="🏆">🏆</button>
+          </div>
+        </div>
+        <button class="button" id="saveProfile" style="margin-top:16px">Save profile</button>
+        <span class="small-note" id="profileStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="section wrap" id="collection">
+      <div class="section-head">
+        <div><h2>🗂️ Your collection</h2><p>Keep track of the things you love, want to try or want to remember.</p></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>✨ Add to your collection</h3>
+          <div class="field"><label for="collectionName">Item name</label><input id="collectionName" placeholder="A book, film, match, memory..."></div>
+          <div class="field"><label for="collectionType">Category</label>
+            <select id="collectionType">
+              <option>Football</option><option>Films & TV</option><option>Music</option>
+              <option>Books</option><option>Places</option><option>Personal</option><option>Other</option>
+            </select>
+          </div>
+          <button class="button" id="addCollection" style="margin-top:14px">Add item</button>
+          <div id="collectionList" style="margin-top:14px"></div>
+        </div>
+        <div class="card">
+          <h3>💗 Favourites & wishlist</h3>
+          <p class="muted">Mark collection items as favourites or add them to your wishlist.</p>
+          <h3 style="margin-top:22px">Favourites <span class="pill" id="favCount">0</span></h3>
+          <div id="favouritesList" class="muted">Your favourites will appear here.</div>
+          <h3 style="margin-top:22px">Wishlist <span class="pill" id="wishCount">0</span></h3>
+          <div id="wishlistList" class="muted">Your wishlist is waiting.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="quiz">
+      <div class="section-head">
+        <div><h2>🧠 The New Year quiz</h2><p>Test your knowledge. Pick a category and see how you do.</p></div>
+      </div>
+      <div class="card">
+        <div class="field" style="max-width:280px">
+          <label for="quizCategory">Choose a quiz</label>
+          <select id="quizCategory"><option value="football">Football</option><option value="world">World & general knowledge</option><option value="mixed">Mixed challenge</option></select>
+        </div>
+        <div id="quizArea" style="margin-top:18px">
+          <span class="pill" id="quizProgress">QUESTION 1</span>
+          <h3 id="questionText" style="margin-top:15px">Loading question...</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p id="quizFeedback" class="muted" aria-live="polite"></p>
+          <button class="button secondary" id="nextQuestion" disabled>Next question →</button>
+        </div>
+        <div id="quizResult" class="hidden">
+          <h3>Quiz complete! 🎉</h3>
+          <p class="resolution" id="scoreText"></p>
+          <button class="button" id="restartQuiz">Try another round</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="memories">
+      <div class="section-head">
+        <div><h2>🏆 Your 2026 achievements</h2><p>Tick off the moments that made your year special.</p></div>
+        <span class="pill" id="achievementCount">0 completed</span>
+      </div>
+      <div class="card">
+        <div id="achievementList"></div>
+        <p class="small-note">Add your own achievements by editing the list in the website code.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="resolution">
+      <div class="banner">
+        <div class="eyebrow">🌟 YOUR NEXT CHAPTER STARTS HERE</div>
+        <h2>Make 2027 <span class="gradient">your year.</span></h2>
+        <p class="muted">Need inspiration? Generate a New Year's resolution.</p>
+        <div class="resolution" id="resolutionText">Your next big idea is one click away...</div>
+        <button class="button pink" id="generateResolution">🎲 Generate a resolution</button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="news">
+      <div class="section-head">
+        <div><h2>📰 2026 news & 2027 updates</h2><p>Football, world events and stories to follow into the new year.</p></div>
+      </div>
+      <div class="grid three">
+        <article class="card news-card">
+          <span class="pill">FOOTBALL · 2026</span>
+          <h3>Football's year in review</h3>
+          <p>Add your favourite 2026 football stories here: major tournaments, club seasons, transfers and memorable performances.</p>
+          <a href="https://www.bbc.com/sport/football" target="_blank" rel="noopener noreferrer">Follow football news ↗</a>
+        </article>
+        <article class="card news-card">
+          <span class="pill">WORLD · 2026</span>
+          <h3>The year around the world</h3>
+          <p>Use this space for important world stories from 2026. Check the reporting and dates before adding a headline.</p>
+          <a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">Read world news ↗</a>
+        </article>
+        <article class="card news-card">
+          <span class="pill">LOOKING AHEAD · 2027</span>
+          <h3>What's coming in 2027?</h3>
+          <p>Keep an eye on upcoming football fixtures, global events, releases and announcements as the new year unfolds.</p>
+          <a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">Latest updates ↗</a>
+        </article>
+      </div>
+      <p class="small-note" style="margin-top:14px">These are starter editorial cards, not a live news feed. Replace their text with verified headlines and link each story to its original reporting.</p>
+    </section>
+
+    <section class="section wrap">
+      <div class="banner">
+        <div style="font-size:2.4rem">🥂 🎇 ✨</div>
+        <h2>Here's to new beginnings.</h2>
+        <p class="muted">Thanks for being part of The New Year Hub. See you in 2027!</p>
+        <button class="button" id="shareButton">Share this website ↗</button>
+        <p class="small-note" id="shareStatus" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Made for fresh starts ✦ The New Year Hub · 2026–2027</div>
+  </footer>
+
+  <script>
+    // New Year target: 00:00 on Friday 1 January 2027, UK time.
+    // London is on GMT (UTC+0) at this point in the year.
+    const NEW_YEAR = new Date("2027-01-01T00:00:00+00:00");
+    const STORAGE_KEY = "new-year-hub-2027";
+
+    const defaultData = {
+      profile: { name: "", tagline: "", avatar: "🎉" },
+      collection: [],
+      achievements: []
+    };
+
+    let data = loadData();
+
+    function loadData() {
+      try {
+        return { ...defaultData, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // Countdown and UK clock
+    const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London", weekday: "long", day: "numeric",
+      month: "long", year: "numeric", hour: "2-digit",
+      minute: "2-digit", second: "2-digit", hour12: false
+    });
+
+    let celebrationStarted = false;
+
+    function updateCountdown() {
+      const now = new Date();
+	  document.getElementById("ukClock").textContent =
+  "UK time: " + new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(now);
+      const diff = NEW_YEAR - now;
+
+      if (diff <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+          document.getElementById(id).textContent = "00";
+        });
+        document.getElementById("countdownMessage").textContent =
+          "It's Friday 1 January 2027 in the UK. Happy New Year!";
+        if (!celebrationStarted) startCelebration();
+        return;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    // Profile
+    function renderProfile() {
+      document.getElementById("displayName").value = data.profile.name || "";
+      document.getElementById("tagline").value = data.profile.tagline || "";
+      document.getElementById("profileAvatar").textContent = data.profile.avatar || "🎉";
+      document.getElementById("profileHeading").textContent =
+        data.profile.name ? `${data.profile.name}'s 2027 profile` : "Your 2027 profile";
+      document.getElementById("profileTagline").textContent =
+        data.profile.tagline || "Ready for a fresh start?";
+      document.querySelectorAll(".emoji").forEach(button => {
+        button.classList.toggle("active", button.dataset.avatar === data.profile.avatar);
+      });
+    }
+
+    document.getElementById("avatarPicker").addEventListener("click", event => {
+      const button = event.target.closest("[data-avatar]");
+      if (!button) return;
+      data.profile.avatar = button.dataset.avatar;
+      renderProfile();
+      saveData();
+    });
+
+    document.getElementById("saveProfile").addEventListener("click", () => {
+      data.profile.name = document.getElementById("displayName").value.trim();
+      data.profile.tagline = document.getElementById("tagline").value.trim();
+      saveData();
+      renderProfile();
+      document.getElementById("profileStatus").textContent = " ✓ Profile saved on this device.";
+    });
+
+    // Collection, favourites and wishlist
+    function renderCollection() {
+      const list = document.getElementById("collectionList");
+      const favourites = document.getElementById("favouritesList");
+      const wishlist = document.getElementById("wishlistList");
+
+      list.innerHTML = "";
+      favourites.innerHTML = "";
+      wishlist.innerHTML = "";
+
+      if (!data.collection.length) {
+        list.innerHTML = '<p class="muted">Your collection is empty. Add your first item above.</p>';
+      }
+
+      data.collection.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        const title = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "item-title";
+        name.textContent = item.name;
+        const category = document.createElement("span");
+        category.className = "pill";
+        category.textContent = item.category;
+        title.append(name, category);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        actions.append(
+          makeAction(item.favourite ? "♥" : "♡", "Favourite", () => {
+            item.favourite = !item.favourite; saveData(); renderCollection();
+          }, item.favourite),
+          makeAction(item.wishlist ? "★" : "☆", "Wishlist", () => {
+            item.wishlist = !item.wishlist; saveData(); renderCollection();
+          }, item.wishlist),
+          makeAction("×", "Delete", () => {
+            data.collection.splice(index, 1); saveData(); renderCollection();
+          })
+        );
+        row.append(title, actions);
+        list.append(row);
+      });
+
+      const favItems = data.collection.filter(item => item.favourite);
+      const wishItems = data.collection.filter(item => item.wishlist);
+      document.getElementById("favCount").textContent = favItems.length;
+      document.getElementById("wishCount").textContent = wishItems.length;
+      fillSimpleList(favourites, favItems, "No favourites yet.");
+      fillSimpleList(wishlist, wishItems, "Your wishlist is waiting.");
+    }
+
+    function makeAction(label, title, callback, selected = false) {
+      const button = document.createElement("button");
+      button.className = "icon-btn" + (selected ? " selected" : "");
+      button.textContent = label;
+      button.title = title;
+      button.setAttribute("aria-label", title);
+      button.addEventListener("click", callback);
+      return button;
+    }
+
+    function fillSimpleList(container, items, emptyMessage) {
+      if (!items.length) {
+        container.textContent = emptyMessage;
+        return;
+      }
+      items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.textContent = `${item.name} · ${item.category}`;
+        container.append(row);
+      });
+    }
+
+    document.getElementById("addCollection").addEventListener("click", () => {
+      const input = document.getElementById("collectionName");
+      const name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      data.collection.push({
+        name,
+        category: document.getElementById("collectionType").value,
+        favourite: false,
+        wishlist: false
+      });
+      input.value = "";
+      saveData();
+      renderCollection();
+    });
+
+    // Quiz data. Edit or add questions here.
+    const quizzes = {
+      football: [
+        { q: "How many players does one football team have on the pitch at kick-off?", a: ["9", "10", "11", "12"], correct: 2 },
+        { q: "What is the name of the tournament contested by European national teams?", a: ["Copa América", "UEFA European Championship", "AFC Asian Cup", "Gold Cup"], correct: 1 },
+        { q: "What is it called when a player scores three goals in one match?", a: ["Hat-trick", "Brace", "Clean sheet", "Volley"], correct: 0 },
+        { q: "How long is a standard football match, excluding added time?", a: ["80 minutes", "90 minutes", "100 minutes", "120 minutes"], correct: 1 }
+      ],
+      world: [
+        { q: "What is the capital city of Japan?", a: ["Kyoto", "Osaka", "Tokyo", "Hiroshima"], correct: 2 },
+        { q: "Which is the largest ocean on Earth?", a: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: 3 },
+        { q: "Which organisation is headquartered in New York and works on international cooperation?", a: ["United Nations", "NATO", "OPEC", "ASEAN"], correct: 0 },
+        { q: "What is the currency of the United Kingdom?", a: ["Euro", "Pound sterling", "Dollar", "Franc"], correct: 1 }
+      ],
+      mixed: [
+        { q: "How many colours are traditionally named in a rainbow?", a: ["5", "6", "7", "8"], correct: 2 },
+        { q: "Which planet is known as the Red Planet?", a: ["Venus", "Mars", "Jupiter", "Mercury"], correct: 1 },
+        { q: "In football, what does VAR stand for?", a: ["Video Assistant Referee", "Verified Action Review", "Virtual Assistant Replay", "Video Action Rule"], correct: 0 },
+        { q: "Which continent is the Sahara Desert in?", a: ["Asia", "South America", "Africa", "Australia"], correct: 2 }
+      ]
+    };
+
+    let quizQuestions = [];
+    let questionIndex = 0;
+    let quizScore = 0;
+    let answered = false;
+
+    function startQuiz() {
+      const category = document.getElementById("quizCategory").value;
+      quizQuestions = category === "mixed"
+        ? [...quizzes.football.slice(0, 2), ...quizzes.world.slice(0, 2)]
+        : [...quizzes[category]];
+      questionIndex = 0;
+      quizScore = 0;
+      document.getElementById("quizArea").classList.remove("hidden");
+      document.getElementById("quizResult").classList.add("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const question = quizQuestions[questionIndex];
+      document.getElementById("quizProgress").textContent =
+        `QUESTION ${questionIndex + 1} OF ${quizQuestions.length}`;
+      document.getElementById("questionText").textContent = question.q;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuestion").disabled = true;
+      document.getElementById("nextQuestion").textContent =
+        questionIndex === quizQuestions.length - 1 ? "See my score →" : "Next question →";
+
+      const options = document.getElementById("quizOptions");
+      options.innerHTML = "";
+      question.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = answer;
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        options.append(button);
+      });
+    }
+
+    function chooseAnswer(index, selectedButton) {
+      if (answered) return;
+      answered = true;
+      const question = quizQuestions[questionIndex];
+      const buttons = [...document.querySelectorAll(".quiz-option")];
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === question.correct) button.classList.add("correct");
+      });
+      if (index === question.correct) {
+        quizScore++;
+        document.getElementById("quizFeedback").textContent = "Correct! Great job. 🎉";
+      } else {
+        selectedButton.classList.add("wrong");
+        document.getElementById("quizFeedback").textContent =
+          `Not quite — the answer is ${question.a[question.correct]}.`;
+      }
+      document.getElementById("nextQuestion").disabled = false;
+    }
+
+    document.getElementById("nextQuestion").addEventListener("click", () => {
+      if (questionIndex < quizQuestions.length - 1) {
+        questionIndex++;
+        renderQuestion();
+      } else {
+        document.getElementById("quizArea").classList.add("hidden");
+        document.getElementById("quizResult").classList.remove("hidden");
+        document.getElementById("scoreText").textContent =
+          `You scored ${quizScore} out of ${quizQuestions.length}!`;
+      }
+    });
+
+    document.getElementById("quizCategory").addEventListener("change", startQuiz);
+    document.getElementById("restartQuiz").addEventListener("click", startQuiz);
+
+    // Achievements checklist
+    const achievementIdeas = [
+      "Learned a new skill",
+      "Visited somewhere new",
+      "Made a great memory with friends or family",
+      "Reached a personal goal",
+      "Tried something outside my comfort zone",
+      "Read a book or learned something interesting",
+      "Celebrated a big moment",
+      "Helped someone",
+      "Stayed determined through a challenge",
+      "Made time for something I love"
+    ];
+
+    function renderAchievements() {
+      const list = document.getElementById("achievementList");
+      list.innerHTML = "";
+      achievementIdeas.forEach((label, index) => {
+        const row = document.createElement("label");
+        row.className = "achievement" + (data.achievements.includes(index) ? " done" : "");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = data.achievements.includes(index);
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) data.achievements.push(index);
+          else data.achievements = data.achievements.filter(item => item !== index);
+          saveData();
+          renderAchievements();
+        });
+        const text = document.createElement("span");
+        text.textContent = label;
+        row.append(checkbox, text);
+        list.append(row);
+      });
+      document.getElementById("achievementCount").textContent =
+        `${data.achievements.length} of ${achievementIdeas.length} completed`;
+    }
+
+    // Resolution generator
+    const resolutions = [
+      "Read one book every month.",
+      "Learn a skill I've always wanted to try.",
+      "Spend more quality time with friends and family.",
+      "Explore somewhere I've never visited.",
+      "Get more active and look after my wellbeing.",
+      "Save towards something meaningful.",
+      "Try one new experience every month.",
+      "Take more photos and capture everyday moments.",
+      "Spend less time scrolling and more time creating.",
+      "Be kinder to myself and celebrate small wins.",
+      "Learn more about the world and different cultures.",
+      "Make time for a hobby that makes me happy."
+    ];
+
+    document.getElementById("generateResolution").addEventListener("click", () => {
+      const choice = resolutions[Math.floor(Math.random() * resolutions.length)];
+      document.getElementById("resolutionText").textContent = `“${choice}”`;
+    });
+
+    // Share link
+    document.getElementById("shareButton").addEventListener("click", async () => {
+      const shareData = { title: "The New Year Hub", text: "Celebrate the new year with me!", url: location.href };
+      const status = document.getElementById("shareStatus");
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else {
+          await navigator.clipboard.writeText(location.href);
+          status.textContent = "Website link copied!";
+        }
+      } catch (error) {
+        status.textContent = "Copy the website address from your browser to share it.";
+      }
+    });
+
+    // Fireworks animation
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let fireworksActive = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function burst(x, y) {
+      const colours = ["#ffd166", "#ff6b9a", "#69d5ff", "#8ce7b0", "#b69cff", "#ffffff"];
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 70 + Math.random() * 30,
+          colour: colours[Math.floor(Math.random() * colours.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+      if (!fireworksActive) return;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (Math.random() < .07) {
+        burst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * .65);
+      }
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 90);
+        ctx.fillStyle = p.colour;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateFireworks);
+    }
+
+    function startCelebration() {
+      celebrationStarted = true;
+      fireworksActive = true;
+      canvas.style.display = "block";
+      document.getElementById("newYearOverlay").classList.add("show");
+      burst(window.innerWidth * .5, window.innerHeight * .35);
+      animateFireworks();
+    }
+
+    document.getElementById("closeCelebration").addEventListener("click", () => {
+      document.getElementById("newYearOverlay").classList.remove("show");
+    });
+
+    // Initial render
+    renderProfile();
+    renderCollection();
+    renderAchievements();
+    startQuiz();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // If someone visits after midnight, show the celebration too.
+    if (new Date() >= NEW_YEAR) startCelebration();
+  </script>
+</body>
+</html>
